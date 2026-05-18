@@ -1,5 +1,6 @@
 # 忽略 os 目录下的 target 编译产物
 os/target/
+user/target/
 
 # 忽略常见的编辑器临时文件
 .vscode/
