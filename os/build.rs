@@ -30,6 +30,16 @@ fn insert_app_data() -> Result<()> {
 _num_app:
     .quad {}"#, apps.len())?;
 
+    writeln!(f, r#"
+    .global _app_names
+_app_names:"#)?;
+    for app in apps.iter() {
+        writeln!(f, r#"    .string "{}""#, app)?;
+    }
+
+    writeln!(f, r#"
+    .global _app_start_entries
+_app_start_entries:"#)?;
     for i in 0..apps.len() {
         writeln!(f, r#"    .quad app_{}_start"#, i)?;
     }
